@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #fff5e4;
+  --text: #ff9494;
+  --text-dark: #e67373;
+  --btn-bg: #ffe3e1;
+  --btn-text: #e67373;
+  --btn-hover-bg: #ff9494;
+  --btn-hover-text: #ffe3e1;
+  --honey: #ffcf48;
+  --honey-light: #fff0c2;
+  --accent: #ffa085;
+  --white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
