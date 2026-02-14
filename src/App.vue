@@ -124,15 +124,15 @@ function handleRestart() {
 
 const reactionTexts = [
   '',
-  'ooh, one tap for Honey!',
+  'ooh, one tap for ibe!',
   'she\'s getting warmed up...',
   'okay okay, keep going!',
   'the bees are noticing you 🐝',
-  'halfway! Honey would be impressed',
+  'halfway!',
   'you\'re basically a professional clicker now',
-  'three more... the suspense!',
-  'almost there, don\'t give up on Honey!',
-  'ONE MORE. DO IT.',
+  'tinggal tiga lagi... deg degan!',
+  'hampir nyampe, jangan nyerah!',
+  'SATU LAGI. AYOO.',
   '',
 ]
 

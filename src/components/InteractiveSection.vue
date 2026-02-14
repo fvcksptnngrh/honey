@@ -12,11 +12,11 @@ defineEmits(['gestureClick', 'restart'])
 
 <template>
   <div class="interactive-wrap">
-    <h2 class="interactive-title">the Honey button 🐝</h2>
+    <h2 class="interactive-title">the ibe button</h2>
     <p class="interactive-desc">
-      every tap sends a little something into the universe for you.
+      every tap sends a little something into the universe.
       <br>
-      (hit it {{ maxClicks }} times. trust me.)
+      (our fern needs {{ maxClicks }} taps. don't let it die!)
     </p>
 
     <div class="progress-wrap">
@@ -34,7 +34,7 @@ defineEmits(['gestureClick', 'restart'])
       class="gesture-btn"
       @click="$emit('gestureClick')"
     >
-      🐝 tap for Honey
+      🐝 tap for ibe
     </button>
 
     <button
