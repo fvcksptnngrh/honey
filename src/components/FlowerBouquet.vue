@@ -17,32 +17,47 @@ onMounted(() => {
     <div class="stems">
       <div class="stem stem-1">
         <div class="flower flower-1">
-          <div class="petal p1"></div>
-          <div class="petal p2"></div>
-          <div class="petal p3"></div>
-          <div class="petal p4"></div>
-          <div class="petal p5"></div>
-          <div class="center"></div>
+          <!-- Outer petal layer -->
+          <div class="petal-layer outer">
+            <div class="petal" v-for="i in 16" :key="'o1-'+i" :style="{ transform: `rotate(${i * 22.5}deg)` }"></div>
+          </div>
+          <!-- Inner petal layer -->
+          <div class="petal-layer inner">
+            <div class="petal" v-for="i in 12" :key="'i1-'+i" :style="{ transform: `rotate(${i * 30}deg)` }"></div>
+          </div>
+          <div class="center">
+            <div class="center-texture"></div>
+          </div>
         </div>
       </div>
       <div class="stem stem-2">
         <div class="flower flower-2">
-          <div class="petal p1"></div>
-          <div class="petal p2"></div>
-          <div class="petal p3"></div>
-          <div class="petal p4"></div>
-          <div class="petal p5"></div>
-          <div class="center"></div>
+          <!-- Outer petal layer -->
+          <div class="petal-layer outer">
+            <div class="petal" v-for="i in 16" :key="'o2-'+i" :style="{ transform: `rotate(${i * 22.5}deg)` }"></div>
+          </div>
+          <!-- Inner petal layer -->
+          <div class="petal-layer inner">
+            <div class="petal" v-for="i in 12" :key="'i2-'+i" :style="{ transform: `rotate(${i * 30}deg)` }"></div>
+          </div>
+          <div class="center">
+            <div class="center-texture"></div>
+          </div>
         </div>
       </div>
       <div class="stem stem-3">
         <div class="flower flower-3">
-          <div class="petal p1"></div>
-          <div class="petal p2"></div>
-          <div class="petal p3"></div>
-          <div class="petal p4"></div>
-          <div class="petal p5"></div>
-          <div class="center"></div>
+          <!-- Outer petal layer -->
+          <div class="petal-layer outer">
+            <div class="petal" v-for="i in 16" :key="'o3-'+i" :style="{ transform: `rotate(${i * 22.5}deg)` }"></div>
+          </div>
+          <!-- Inner petal layer -->
+          <div class="petal-layer inner">
+            <div class="petal" v-for="i in 12" :key="'i3-'+i" :style="{ transform: `rotate(${i * 30}deg)` }"></div>
+          </div>
+          <div class="center">
+            <div class="center-texture"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -76,6 +91,7 @@ onMounted(() => {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
 }
 
 .vase-body {
@@ -104,7 +120,8 @@ onMounted(() => {
   position: absolute;
   bottom: clamp(42px, 13vw, 65px);
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-70%);
+  z-index: 1;
 }
 
 .stem {
@@ -138,43 +155,95 @@ onMounted(() => {
 
 .flower {
   position: absolute;
-  top: -14px;
+  top: clamp(-28px, -8.5vw, -42px);
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(20px, 6vw, 30px);
-  height: clamp(20px, 6vw, 30px);
+  width: clamp(45px, 14vw, 70px);
+  height: clamp(45px, 14vw, 70px);
+  z-index: 3;
 }
 
-.petal {
+.petal-layer {
   position: absolute;
-  width: clamp(9px, 2.8vw, 14px);
-  height: clamp(13px, 4vw, 20px);
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.petal-layer.outer .petal {
+  position: absolute;
+  width: clamp(5px, 1.5vw, 8px);
+  height: clamp(18px, 5.5vw, 28px);
+  border-radius: 40% 40% 50% 50%;
   top: 50%;
   left: 50%;
-  transform-origin: bottom center;
+  transform-origin: center bottom;
+  margin-left: clamp(-2.5px, -0.75vw, -4px);
+  margin-top: clamp(-20px, -6vw, -30px);
 }
 
-.flower-1 .petal { background: linear-gradient(to top, #ffa085, #ff6b6b); }
-.flower-2 .petal { background: linear-gradient(to top, #ff9ecf, #e24f8e); }
-.flower-3 .petal { background: linear-gradient(to top, #c9a0ff, #9b59d0); }
+.petal-layer.inner .petal {
+  position: absolute;
+  width: clamp(4px, 1.2vw, 6px);
+  height: clamp(14px, 4.2vw, 22px);
+  border-radius: 40% 40% 50% 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: center bottom;
+  margin-left: clamp(-2px, -0.6vw, -3px);
+  margin-top: clamp(-16px, -4.8vw, -24px);
+}
 
-.p1 { transform: translate(-50%, -100%) rotate(0deg); }
-.p2 { transform: translate(-50%, -100%) rotate(72deg); }
-.p3 { transform: translate(-50%, -100%) rotate(144deg); }
-.p4 { transform: translate(-50%, -100%) rotate(216deg); }
-.p5 { transform: translate(-50%, -100%) rotate(288deg); }
+/* Pink Gerbera */
+.flower-1 .petal-layer.outer .petal {
+  background: linear-gradient(to bottom, #ffc0cb 0%, #ffb3c1 50%, #ff8fa3 100%);
+}
+.flower-1 .petal-layer.inner .petal {
+  background: linear-gradient(to bottom, #ffd4e0 0%, #ffb3c1 70%, #ff8fa3 100%);
+}
+
+/* Yellow Gerbera */
+.flower-2 .petal-layer.outer .petal {
+  background: linear-gradient(to bottom, #fff9d6 0%, #ffe680 50%, #ffd93f 100%);
+}
+.flower-2 .petal-layer.inner .petal {
+  background: linear-gradient(to bottom, #fffaeb 0%, #fff2a8 70%, #ffe680 100%);
+}
+
+/* Orange Gerbera */
+.flower-3 .petal-layer.outer .petal {
+  background: linear-gradient(to bottom, #ff9a56 0%, #ff7f2a 50%, #ff5f00 100%);
+}
+.flower-3 .petal-layer.inner .petal {
+  background: linear-gradient(to bottom, #ffb380 0%, #ff9a56 70%, #ff7f2a 100%);
+}
 
 .center {
   position: absolute;
-  width: clamp(6px, 2vw, 10px);
-  height: clamp(6px, 2vw, 10px);
-  background: var(--honey);
+  width: clamp(14px, 4.2vw, 22px);
+  height: clamp(14px, 4.2vw, 22px);
+  background: radial-gradient(circle at 30% 30%, #8b4513, #5a2d0c);
   border-radius: 50%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1;
+  z-index: 2;
+  box-shadow: inset 0 clamp(1px, 0.3vw, 2px) clamp(3px, 0.9vw, 5px) rgba(0,0,0,0.5);
+}
+
+.center-texture {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 40% 30%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 60% 25%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 30% 50%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 70% 45%, rgba(139, 69, 19, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 50% 70%, rgba(139, 69, 19, 0.3) 1px, transparent 1px);
+  background-size: 50% 50%;
 }
 
 .flower-1 { animation: bloom 2s ease 0.8s both; }
@@ -183,15 +252,15 @@ onMounted(() => {
 
 @keyframes bloom {
   0% {
-    transform: translateX(-50%) scale(0);
+    transform: translateX(-50%) scale(0) rotate(-45deg);
     opacity: 0;
   }
   60% {
-    transform: translateX(-50%) scale(1.15);
+    transform: translateX(-50%) scale(1.1) rotate(5deg);
     opacity: 1;
   }
   100% {
-    transform: translateX(-50%) scale(1);
+    transform: translateX(-50%) scale(1) rotate(0deg);
     opacity: 1;
   }
 }
