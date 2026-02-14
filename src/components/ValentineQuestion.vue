@@ -12,21 +12,21 @@ const shakeScreen = ref(false)
 let rizzlerAudio = null
 
 const noTexts = [
-  'No',
-  'Are you sure?',
-  'Really sure?',
-  'Think again!',
-  'Last chance!',
-  'Surely not?',
-  'You might regret this!',
-  'Give it another thought!',
-  'Are you being serious rn?',
-  'This is your final answer?',
-  'You\'re breaking my heart 💔',
-  'I\'m gonna mass text cry',
-  'Ok fine I\'ll stop asking...',
-  'jk PLEASE',
-  'aku beliin RUMAH DEKET PANTAI ',
+  'no',
+  'are you sure?',
+  'woiiii',
+  'giluyyy',
+  'last chance!',
+  'surely not?',
+  'you might regret this!',
+  'give it another thought!',
+  'are you being serious rn?',
+  'this is your final answer?',
+  'you\'re breaking my heart 💔',
+  'i\'m gonna mass text cry',
+  'ok fine i\'ll stop asking...',
+  'jk please',
+  'aku beliin rumah deket pantai ',
 ]
 
 onMounted(() => {
@@ -41,23 +41,34 @@ onUnmounted(() => {
   }
 })
 
+function moveButton() {
+  // More aggressive movement range
+  const maxX = window.innerWidth > 500 ? 200 : 120
+  const maxY = window.innerHeight > 600 ? 100 : 60
+  
+  noButtonPosition.value = {
+    x: (Math.random() - 0.5) * maxX,
+    y: (Math.random() - 0.5) * maxY
+  }
+  noButtonRotation.value = (Math.random() - 0.5) * 45
+}
+
+function handleNoHover() {
+  // Button runs away when you try to hover over it!
+  if (noClicks.value >= 1) {
+    moveButton()
+  }
+}
+
 function handleNo() {
   noClicks.value++
   yesFontSize.value += 10
 
-  // Shrink the no button
-  noButtonSize.value = Math.max(8, noButtonSize.value - 1)
+  // Shrink the no button faster
+  noButtonSize.value = Math.max(6, noButtonSize.value - 1.5)
 
-  // Move the button to a random position (after 3 clicks)
-  if (noClicks.value >= 3) {
-    const maxX = 100
-    const maxY = 50
-    noButtonPosition.value = {
-      x: (Math.random() - 0.5) * maxX,
-      y: (Math.random() - 0.5) * maxY
-    }
-    noButtonRotation.value = (Math.random() - 0.5) * 30
-  }
+  // Move the button immediately after first click
+  moveButton()
 
   // Trigger screen shake
   shakeScreen.value = true
@@ -86,7 +97,6 @@ function getNoText() {
 <template>
   <div class="question-page">
     <div class="question-content" :class="{ shake: shakeScreen }">
-      <div class="bear-emoji">🐝</div>
       <h1 class="question-title">
         hey Honey,<br>will you be my valentine?
       </h1>
@@ -100,7 +110,7 @@ function getNoText() {
           :style="{ fontSize: Math.min(yesFontSize, 80) + 'px' }"
           @click="handleYes"
         >
-          Yes!! 🍯
+          YES!!
         </button>
         <button
           class="btn no-btn"
@@ -109,6 +119,7 @@ function getNoText() {
             transform: `translate(${noButtonPosition.x}px, ${noButtonPosition.y}px) rotate(${noButtonRotation}deg)`
           }"
           @click="handleNo"
+          @mouseenter="handleNoHover"
         >
           {{ getNoText() }}
         </button>
@@ -150,11 +161,6 @@ function getNoText() {
   }
 }
 
-.bear-emoji {
-  font-size: clamp(2.5rem, 8vw, 4rem);
-  margin-bottom: 0.75rem;
-  animation: bounce 2s ease-in-out infinite;
-}
 
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }

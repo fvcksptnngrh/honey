@@ -16,6 +16,7 @@ const floatingEmojis = ref([])
 
 let emojiId = 0
 let bgAudio = null
+let sadAudio = null
 const musicPlaying = ref(false)
 
 const progress = computed(() => Math.min(clickCount.value / MAX_CLICKS, 1))
@@ -32,11 +33,22 @@ function handleAccept() {
 }
 
 function toggleMusic() {
-  if (!bgAudio) return
-  if (musicPlaying.value) {
-    bgAudio.pause()
+  if (currentStep.value === 3) {
+    // Toggle sad music on ending section
+    if (!sadAudio) return
+    if (musicPlaying.value) {
+      sadAudio.pause()
+    } else {
+      sadAudio.play().catch(() => {})
+    }
   } else {
-    bgAudio.play().catch(() => {})
+    // Toggle background music
+    if (!bgAudio) return
+    if (musicPlaying.value) {
+      bgAudio.pause()
+    } else {
+      bgAudio.play().catch(() => {})
+    }
   }
   musicPlaying.value = !musicPlaying.value
 }
@@ -44,6 +56,22 @@ function toggleMusic() {
 function goToStep(step) {
   currentStep.value = step
   window.scrollTo(0, 0)
+  
+  // Stop background music and start sad music when going to ending section
+  if (step === 3) {
+    if (bgAudio) {
+      bgAudio.pause()
+    }
+    
+    // Start sad music
+    if (!sadAudio) {
+      sadAudio = new Audio('/_up_-sad-scene.mp3')
+      sadAudio.loop = true
+      sadAudio.volume = 0.6
+    }
+    sadAudio.play().catch(() => {})
+    musicPlaying.value = true
+  }
 }
 
 function getRandomPosition(prevEmojis) {
@@ -173,7 +201,7 @@ const reactionText = computed(() => {
     </button>
 
     <footer v-if="accepted" class="site-footer">
-      <p class="footer-text">Honey-approved UI ♡</p>
+      <p class="footer-text">♡</p>
     </footer>
   </div>
 </template>
